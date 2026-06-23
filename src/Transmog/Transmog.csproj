@@ -46,12 +46,12 @@
     <PackageReference Include="TextCopy" Version="6.1.0" />
 
     <!-- MCM (MBOptionScreen) is a hard dependency: MCMUISettings derives from MCM's
-         AttributeGlobalSettings and is referenced by the core (TransmogTroops). Compile
-         against the installed MCMv5.dll; MCM ships as its own module (Private=false). -->
-    <Reference Include="MCMv5">
-      <HintPath>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\Bannerlord.MBOptionScreen\bin\Win64_Shipping_Client\MCMv5.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+         AttributeGlobalSettings and is referenced by the core (TransmogTroops). The
+         Bannerlord.MCM NuGet package ships the same MCMv5.dll the installed module provides,
+         so reference it compile-only (PrivateAssets=all -> not shipped; MCM loads as its own
+         module at runtime). 5.9.2 matches the SubModule.xml MCM dependency (v5.9.1). This works
+         in CI and locally without a machine-specific HintPath. -->
+    <PackageReference Include="Bannerlord.MCM" Version="5.9.2" PrivateAssets="all" IncludeAssets="compile" />
   </ItemGroup>
 
 </Project>
