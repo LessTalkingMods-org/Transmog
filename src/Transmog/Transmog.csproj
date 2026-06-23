@@ -1,0 +1,57 @@
+<Project Sdk="Bannerlord.BUTRModule.Sdk/1.1.0.129">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Platforms>x64</Platforms>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- The shipped DLL is gameversion-suffixed (SubModule.xml DLLName = Transmog.v1.4.6.dll).
+         With OverrideAssemblyName=true the SDK derives AssemblyName = $(ModuleId).$(GameVersion)
+         = Transmog.v1.4.6 from supported-game-versions.txt, so the game version lives in exactly
+         one place (that file) and the namespace stays plain "Transmog". -->
+    <OverrideAssemblyName>true</OverrideAssemblyName>
+    <RootNamespace>Transmog</RootNamespace>
+    <!-- Ship NuGet runtime deps (TextCopy + its transitive assemblies) into bin. The game
+         reference assemblies and Harmony are compile-only (IncludeAssets=compile) and MCM is
+         a Private=false reference, so none of them are copied — only TextCopy's closure is. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <!-- Module metadata (used by the SDK; we deploy manually via scripts\bl-deploy.ps1) -->
+  <PropertyGroup>
+    <ModuleId>Transmog</ModuleId>
+    <ModuleName>Transmog - Cosmetic Equipment</ModuleName>
+    <Version>2.1.2</Version>
+    <!-- GameVersion is derived from supported-game-versions.txt by the SDK (do not hardcode). -->
+    <!-- The SDK's auto-copy targets run independently of DisableModuleCopy and default
+         GameFolder from the BANNERLORD_GAME_DIR env var, which clashes with the locked DLLs
+         while the game is open. Point GameFolder at a non-existent path so every copy target
+         is skipped (Exists() == false); deploy exclusively via scripts\bl-deploy.ps1.
+         The resulting "GameFolder links to a non existing folder" warning is silenced by the
+         PostBuildCheckForVariables override in Directory.Build.targets. -->
+    <GameFolder>C:\__transmog_no_auto_deploy__</GameFolder>
+    <DisableModuleCopy>true</DisableModuleCopy>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The full set of compile-only game reference assemblies (Core, Native, SandBox, StoryMode,
+         CustomBattle, ...) is added automatically by the SDK via the Bannerlord.ReferenceAssemblies
+         meta-package, keyed off the version in supported-game-versions.txt. None are shipped. -->
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" PrivateAssets="all" IncludeAssets="compile" />
+
+    <!-- TextCopy is a real runtime dependency (clipboard import/export); its assembly and
+         transitive deps are copied into the module bin and shipped. -->
+    <PackageReference Include="TextCopy" Version="6.1.0" />
+
+    <!-- MCM (MBOptionScreen) is a hard dependency: MCMUISettings derives from MCM's
+         AttributeGlobalSettings and is referenced by the core (TransmogTroops). Compile
+         against the installed MCMv5.dll; MCM ships as its own module (Private=false). -->
+    <Reference Include="MCMv5">
+      <HintPath>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\Bannerlord.MBOptionScreen\bin\Win64_Shipping_Client\MCMv5.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

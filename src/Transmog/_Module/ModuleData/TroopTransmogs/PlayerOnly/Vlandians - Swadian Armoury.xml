@@ -1,0 +1,197 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<base>
+  <NPCCharacter id="vlandian_banner_knight">
+    <EquipmentRoster index="0">
+      <Equipment type="HeadArmor" mesh_item="vlandian_helm_with_visor" />
+      <Equipment type="BodyArmor" mesh_item="Sa_tabbartplate" />
+      <Equipment type="LegArmor" mesh_item="plate_boots" />
+      <Equipment type="HandArmor" mesh_item="sa_1ChurburghGauntlet" />
+      <Equipment type="Cape" mesh_item="swadian_shoulders" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="HeadArmor" mesh_item="vlandian_helm_with_visor" />
+      <Equipment type="BodyArmor" mesh_item="swadian_striped_plate_armor" />
+      <Equipment type="LegArmor" mesh_item="plate_boots" />
+      <Equipment type="HandArmor" mesh_item="sa_1ChurburghGauntlet" />
+      <Equipment type="Cape" mesh_item="swadian_shoulders" />
+    </EquipmentRoster>
+    <EquipmentRoster index="2">
+      <Equipment type="HeadArmor" mesh_item="vlandian_helm_with_visor" />
+      <Equipment type="BodyArmor" mesh_item="swadian_plate_armor" />
+      <Equipment type="LegArmor" mesh_item="plate_boots" />
+      <Equipment type="HandArmor" mesh_item="sa_1ChurburghGauntlet" />
+      <Equipment type="Cape" mesh_item="swadian_shoulders" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_champion">
+    <EquipmentRoster index="0">
+      <Equipment type="HeadArmor" mesh_item="Sugarloaf_helm4" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates10_c" />
+      <Equipment type="HandArmor" mesh_item="sa_1ChurburghGauntlet" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="HeadArmor" mesh_item="Sugarloaf_helm4" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates9_c" />
+      <Equipment type="HandArmor" mesh_item="sa_1ChurburghGauntlet" />
+    </EquipmentRoster>
+    <EquipmentRoster index="2">
+      <Equipment type="HeadArmor" mesh_item="Sugarloaf_helm4" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates9_c" />
+      <Equipment type="HandArmor" mesh_item="sa_1ChurburghGauntlet" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_knight">
+    <EquipmentRoster index="0">
+      <Equipment type="HeadArmor" mesh_item="great_helm_base" />
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard5" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="HeadArmor" mesh_item="great_helm_base" />
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard3" />
+    </EquipmentRoster>
+    <EquipmentRoster index="2">
+      <Equipment type="HeadArmor" mesh_item="great_helm_brass" />
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard1" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_vanguard">
+    <EquipmentRoster index="0">
+      <Equipment type="HeadArmor" mesh_item="italio_norman_helm" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates1_c" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="HeadArmor" mesh_item="italio_norman_helm" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates5_c" />
+    </EquipmentRoster>
+    <EquipmentRoster index="2">
+      <Equipment type="HeadArmor" mesh_item="italio_norman_helm" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates2_c" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_sergeant">
+    <EquipmentRoster index="0">
+      <Equipment type="HeadArmor" mesh_item="italio_norman_helm" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates5_c" />
+      <Equipment type="Cape" mesh_item="hidden" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="HeadArmor" mesh_item="italio_norman_helm" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates4_c" />
+      <Equipment type="Cape" mesh_item="hidden" />
+    </EquipmentRoster>
+    <EquipmentRoster index="2">
+      <Equipment type="HeadArmor" mesh_item="italio_norman_helm" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates2_c" />
+      <Equipment type="Cape" mesh_item="hidden" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_voulgier">
+    <EquipmentRoster index="0">
+      <Equipment type="HeadArmor" mesh_item="sa_barbute1" />
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard5" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="HeadArmor" mesh_item="sa_barbute1" />
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard3" />
+      <Equipment type="Cape" mesh_item="hidden" />
+    </EquipmentRoster>
+    <EquipmentRoster index="2">
+      <Equipment type="HeadArmor" mesh_item="sa_barbute2" />
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard4" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_sharpshooter">
+    <EquipmentRoster index="0">
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard3" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard5" />
+      <Equipment type="Cape" mesh_item="hood" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_swordsman">
+    <EquipmentRoster index="0">
+      <Equipment type="HeadArmor" mesh_item="segmented_skullcap_over_padded_coif" />
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard2" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard5" />
+    </EquipmentRoster>
+    <EquipmentRoster index="2">
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard3" />
+    </EquipmentRoster>
+    <EquipmentRoster index="3">
+      <Equipment type="HeadArmor" mesh_item="segmented_skullcap_over_padded_coif" />
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard4" />
+    </EquipmentRoster>
+    <EquipmentRoster index="4">
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard1" />
+    </EquipmentRoster>
+    <EquipmentRoster index="5">
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard5" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_pikeman">
+    <EquipmentRoster index="0">
+      <Equipment type="HeadArmor" mesh_item="sa_barbute1" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates2_c" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="HeadArmor" mesh_item="sa_barbute2" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates4_c" />
+      <Equipment type="Cape" mesh_item="hidden" />
+    </EquipmentRoster>
+    <EquipmentRoster index="2">
+      <Equipment type="HeadArmor" mesh_item="sa_barbute1" />
+      <Equipment type="BodyArmor" mesh_item="coat_of_plates5_c" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_gallant">
+    <EquipmentRoster index="0">
+      <Equipment type="HeadArmor" mesh_item="sa_barbute1" />
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard5" />
+      <Equipment type="HandArmor" mesh_item="mail_mitten" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="HeadArmor" mesh_item="sa_barbute2" />
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard3" />
+      <Equipment type="HandArmor" mesh_item="mail_mitten" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_cavalry">
+    <EquipmentRoster index="0">
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard5" />
+      <Equipment type="HandArmor" mesh_item="reinforced_padded_mitten" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_billman">
+    <EquipmentRoster index="0">
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard2" />
+      <Equipment type="HandArmor" mesh_item="padded_mitten" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard4" />
+      <Equipment type="HandArmor" mesh_item="padded_mitten" />
+    </EquipmentRoster>
+    <EquipmentRoster index="2">
+      <Equipment type="BodyArmor" mesh_item="mail_with_tabbard5" />
+      <Equipment type="HandArmor" mesh_item="padded_mitten" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_hardened_crossbowman">
+    <EquipmentRoster index="0">
+      <Equipment type="BodyArmor" mesh_item="nordic_sloven_over_mail" />
+    </EquipmentRoster>
+    <EquipmentRoster index="1">
+      <Equipment type="BodyArmor" mesh_item="nordic_sloven_over_mail" />
+    </EquipmentRoster>
+    <EquipmentRoster index="2">
+      <Equipment type="BodyArmor" mesh_item="nordic_sloven_over_mail" />
+    </EquipmentRoster>
+  </NPCCharacter>
+  <NPCCharacter id="vlandian_light_cavalry">
+    <EquipmentRoster index="0">
+      <Equipment type="Cape" mesh_item="padded_leather_shoulders" />
+    </EquipmentRoster>
+  </NPCCharacter>
+</base>

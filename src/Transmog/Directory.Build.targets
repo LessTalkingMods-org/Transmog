@@ -1,0 +1,50 @@
+<Project>
+
+  <!-- This file is imported AFTER the BUTR SDK's Basic.targets (Directory.Build.targets is
+       pulled in by Microsoft.NET.Sdk's targets, which the BUTR Sdk.targets imports last), so a
+       same-named target defined here replaces the SDK's version.
+
+       We deploy manually via scripts\bl-deploy.ps1, so GameFolder is intentionally a
+       non-existent path to keep every SDK copy target disabled (they're gated on
+       Exists(GameFolder)). The SDK's PostBuildCheckForVariables target ONLY emits warnings and
+       runs regardless of DisableModuleCopy, so it would otherwise spam:
+         "'GameFolder' property links to a non existing folder! ..."
+       Redefining it here with no body and no BeforeTargets hook means it never runs. -->
+  <Target Name="PostBuildCheckForVariables" />
+
+  <!-- ============================ Auto-deploy after build ============================
+       The BUTR SDK's own copy is disabled (it copies mid-build and fails on locked DLLs while
+       the game runs). Instead we deploy here AFTER Build using the lock-safe, self-completing
+       scripts\bl-deploy.ps1 for the bin (it spawns a background watcher that finishes the copy
+       the moment the game closes). SubModule.xml is NOT held open by the running game, so it's
+       copied directly. ModuleData is intentionally NOT synced — the mod writes runtime
+       transmog files there and copying would clobber them.
+       Disable for a build with /p:DeployToGameAfterBuild=false (e.g. CI). -->
+  <PropertyGroup>
+    <DeployToGameAfterBuild Condition="'$(DeployToGameAfterBuild)' == ''">true</DeployToGameAfterBuild>
+    <BlDeployScript Condition="'$(BlDeployScript)' == ''">D:\Claude Code Workspaces\Bannerlord\scripts\bl-deploy.ps1</BlDeployScript>
+    <DeployModuleDir Condition="'$(DeployModuleDir)' == ''">D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\Transmog</DeployModuleDir>
+  </PropertyGroup>
+
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="'$(DeployToGameAfterBuild)' == 'true'">
+    <Message Importance="high" Text="Deploying $(ModuleId) -> $(DeployModuleDir)" />
+
+    <!-- Manifest: not locked by the running game, copy directly. -->
+    <Copy SourceFiles="$(ProjectDir)_Module\SubModule.xml" DestinationFolder="$(DeployModuleDir)" ContinueOnError="true" />
+
+    <!-- Bin: locked while the game runs -> lock-safe self-completing deploy.
+         Use -Command (not -File) so the comma builds a PowerShell string[] for -Source; -File
+         would pass it as one literal "a.dll,b.pdb" string. Paths are single-quoted for PS;
+         the '&' in the game path stays inside the cmd-level double quotes, so it's literal. -->
+    <Exec IgnoreExitCode="true"
+          Command="powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;&amp; '$(BlDeployScript)' -Source '$(TargetDir)*.dll','$(TargetDir)*.pdb' -Dest '$(DeployModuleDir)\bin\Win64_Shipping_Client' -Label '$(ModuleId)'; exit $LASTEXITCODE&quot;">
+      <Output TaskParameter="ExitCode" PropertyName="_DeployExit" />
+    </Exec>
+
+    <Message  Condition="'$(_DeployExit)' == '0'" Importance="high" Text="bl-deploy: $(ModuleId) deployed." />
+    <Message  Condition="'$(_DeployExit)' == '3'" Importance="high" Text="bl-deploy: game is open; a background watcher will finish the copy when it closes." />
+    <Warning  Condition="'$(_DeployExit)' == '2'" Text="bl-deploy: files locked and the watcher could not start. Close the game, then run scripts\bl-deploy.ps1 -Retry." />
+    <Error    Condition="'$(_DeployExit)' == '1'" Text="bl-deploy failed (exit 1) — see output above." />
+  </Target>
+
+</Project>
